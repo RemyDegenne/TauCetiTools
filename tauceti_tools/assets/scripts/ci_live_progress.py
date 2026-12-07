@@ -334,6 +334,11 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Diagnostics for LMLExplore's temporary pin only: if this process still crashes, print every
+    # thread's Python stack to stderr, which the step log keeps.
+    import faulthandler
+
+    faulthandler.enable(all_threads=True)
     status = main()
     # A reporter still running after the bounded wait (name resolution has no timeout) must not
     # meet interpreter finalization either, so leave without finalizing. The status is the launcher's.
